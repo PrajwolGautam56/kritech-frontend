@@ -43,8 +43,7 @@ import wordpressPosts from './wordpress-posts.json';
 const SITE_URL = 'https://kritechsolution.com';
 const SETU_URL = `${SITE_URL}/products/setu-crm`;
 const SETU_DEMO_URL = 'https://www.setu-crm.com/demo';
-// TODO: replace with the real Calendly event created under info@kritechsolution.com.
-const CALENDLY_URL = 'https://calendly.com/kritechsolution/30min';
+const CALENDLY_URL = 'https://calendly.com/kritechsolution-info';
 const WHATSAPP_URL = 'https://api.whatsapp.com/send?phone=9779867756460';
 const SOCIAL_LINKS = [
   ['Facebook', 'https://www.facebook.com/p/Kritech-Solution-61578453944614/', Facebook],
