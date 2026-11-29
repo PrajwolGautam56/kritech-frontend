@@ -4,6 +4,7 @@ import ContactFileImport from './ContactFileImport.jsx';
 import { outsourcingContent } from './outsourcing-content.js';
 import { motion } from 'framer-motion';
 import * as THREE from 'three';
+import { LEGAL_PAGES, LEGAL_UPDATED } from './legal.js';
 import {
   ArrowRight,
   BarChart3,
@@ -1380,6 +1381,7 @@ const defaultSeo = {
     description:
       'Apply for graphic design, video editing and QA roles at Kritech Solution in Butwal, Nepal.'
   },
+  ...Object.fromEntries(Object.entries(LEGAL_PAGES).map(([path, page]) => [page.key, { path, title: page.title, description: page.description }])),
   htmlSitemap: {
     path: '/sitemap',
     title: 'HTML Sitemap | Kritech Solution',
@@ -2228,6 +2230,7 @@ function App() {
         {route.startsWith('/blog/') && <BlogDetail posts={posts} route={route} go={go} />}
         {route === '/contact' && <ContactPage go={go} />}
         {route === '/careers' && <CareersPage />}
+        {LEGAL_PAGES[route] && <LegalPage page={LEGAL_PAGES[route]} />}
         {route === '/sitemap' && <PublicSitemapPage posts={posts} go={go} />}
       </main>
       <Footer go={go} />
@@ -3783,6 +3786,22 @@ function PageShell({ eyebrow, title, text, children }) {
       </section>
       {children}
     </>
+  );
+}
+
+// Legal pages: plain readable document, content from src/legal.js.
+function LegalPage({ page }) {
+  return (
+    <PageShell eyebrow={`Last updated ${LEGAL_UPDATED}`} title={page.label} text={page.intro}>
+      <section className="section legal-doc">
+        {page.sections.map(([heading, paragraphs]) => (
+          <section key={heading}>
+            <h2>{heading}</h2>
+            {paragraphs.map((text) => <p key={text}>{text}</p>)}
+          </section>
+        ))}
+      </section>
+    </PageShell>
   );
 }
 
@@ -5458,8 +5477,7 @@ function Footer({ go }) {
 
 // WhatsApp brand glyph; lucide-react ships no WhatsApp icon.
 const WHATSAPP_PATH = 'M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 1 1 7.99 4.42zm8.02-17.45A11.27 11.27 0 0 0 1.97 17.64L.4 23.4l5.9-1.55a11.25 11.25 0 0 0 5.74 1.47h.01A11.27 11.27 0 0 0 20.07 4.05z';
-// TODO: add /privacy-policy, /terms-of-service, /cookie-policy routes, then list them here.
-const LEGAL_LINKS = [];
+const LEGAL_LINKS = Object.entries(LEGAL_PAGES).map(([path, page]) => [page.label, path]);
 
 function WhatsAppIcon({ size = 28 }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>;
