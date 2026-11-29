@@ -3727,15 +3727,35 @@ const EMPTY_REVIEW_FORM = { business: '', website: '', email: '', phoneCountry: 
 
 // Nepal first (default); the service validates the number for the chosen country.
 const REVIEW_COUNTRIES = [
-  ['NP', '+977 Nepal'], ['IN', '+91 India'], ['AE', '+971 UAE'], ['QA', '+974 Qatar'], ['SA', '+966 Saudi Arabia'],
-  ['MY', '+60 Malaysia'], ['AU', '+61 Australia'], ['GB', '+44 UK'], ['US', '+1 USA']
+  ['NP', 'NP +977'], ['IN', 'IN +91'], ['AE', 'AE +971'], ['QA', 'QA +974'], ['SA', 'SA +966'],
+  ['MY', 'MY +60'], ['AU', 'AU +61'], ['GB', 'UK +44'], ['US', 'US +1']
 ];
+
+// Success state: replaces the form so the visitor sees one clear outcome.
+function ReviewDone({ onAgain }) {
+  const ref = useRef(null);
+
+  // On phones the card can sit above the fold after submit; bring it into view.
+  useEffect(() => {
+    ref.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, []);
+
+  return (
+    <div className="review-done" role="status" ref={ref}>
+      <span className="review-done-mark"><Check size={26} strokeWidth={3} /></span>
+      <h2>Request received</h2>
+      <p>Your review report will reach your inbox soon.</p>
+      <button type="button" className="review-again" onClick={onAgain}>Review another website</button>
+    </div>
+  );
+}
 
 function ReviewWebsitePage() {
   const [form, setForm] = useState(EMPTY_REVIEW_FORM);
   const [submitState, setSubmitState] = useState({ busy: false, message: '', ok: false });
 
   const updateForm = (key, value) => setForm((current) => ({ ...current, [key]: value }));
+  const resetForm = () => setSubmitState({ busy: false, message: '', ok: false });
 
   const submitReview = async (event) => {
     event.preventDefault();
@@ -3754,7 +3774,7 @@ function ReviewWebsitePage() {
       }
 
       trackEvent('review_request', { placement: 'review_website' });
-      setSubmitState({ busy: false, message: `Got it. We're checking ${form.website} now. A person reviews the report, then we email it to ${form.email}.`, ok: true });
+      setSubmitState({ busy: false, message: '', ok: true });
       setForm(EMPTY_REVIEW_FORM);
     } catch {
       setSubmitState({ busy: false, message: "Couldn't send. Check your connection and try again.", ok: false });
@@ -3762,22 +3782,37 @@ function ReviewWebsitePage() {
   };
 
   return (
-    <PageShell eyebrow="Free website review" title="Get a free, honest review of your website.">
-      <section className="section review-form-wrap">
-        <form className="contact-form" onSubmit={submitReview}>
-          <input placeholder="Business name" autoComplete="organization" maxLength={200} value={form.business} onChange={(event) => updateForm('business', event.target.value)} required />
-          <input placeholder="Website link, e.g. yourbusiness.com" inputMode="url" autoCapitalize="off" spellCheck="false" maxLength={200} value={form.website} onChange={(event) => updateForm('website', event.target.value)} required />
-          <input type="email" placeholder="Email (we send the report here)" autoComplete="email" maxLength={200} value={form.email} onChange={(event) => updateForm('email', event.target.value)} required />
-          <div className="review-phone">
-            <select aria-label="Country code" value={form.phoneCountry} onChange={(event) => updateForm('phoneCountry', event.target.value)}>
-              {REVIEW_COUNTRIES.map(([code, label]) => <option key={code} value={code}>{label}</option>)}
-            </select>
-            <input type="tel" placeholder="Phone number" inputMode="tel" autoComplete="tel-national" maxLength={20} value={form.phone} onChange={(event) => updateForm('phone', event.target.value)} required />
-          </div>
-          <button className="primary" disabled={submitState.busy}>{submitState.busy ? 'Sending...' : 'Get my free review'} <Send size={18} /></button>
-          {submitState.message && <p className={submitState.ok ? 'form-message success' : 'form-message'} role="status">{submitState.message}</p>}        </form>
-      </section>
-    </PageShell>
+    //  [ heading + call link ]  [ form card ]   (stacked on mobile)
+    <section className="review-page">
+      <div className="review-copy">
+        <span className="eyebrow">Free website review</span>
+        <h1>Get a free, honest review of your website.</h1>
+        <p className="review-call">Prefer to talk? <a href={CALENDLY_URL} target="_blank" rel="noreferrer" onClick={() => trackEvent('calendly_click', { placement: 'review_website' })}>Book a free call <ArrowRight size={16} /></a></p>
+      </div>
+
+      <div className="review-card">
+        {submitState.ok ? <ReviewDone onAgain={resetForm} /> : (
+          <form onSubmit={submitReview}>
+            <h2>Request your review</h2>
+            <label htmlFor="review-business">Business name</label>
+            <input id="review-business" autoComplete="organization" maxLength={200} value={form.business} onChange={(event) => updateForm('business', event.target.value)} required />
+            <label htmlFor="review-website">Website</label>
+            <input id="review-website" placeholder="yourbusiness.com" inputMode="url" autoCapitalize="off" spellCheck="false" maxLength={200} value={form.website} onChange={(event) => updateForm('website', event.target.value)} required />
+            <label htmlFor="review-email">Email</label>
+            <input id="review-email" type="email" placeholder="you@business.com" autoComplete="email" maxLength={200} value={form.email} onChange={(event) => updateForm('email', event.target.value)} required />
+            <label htmlFor="review-phone">Phone</label>
+            <div className="review-phone">
+              <select aria-label="Country code" value={form.phoneCountry} onChange={(event) => updateForm('phoneCountry', event.target.value)}>
+                {REVIEW_COUNTRIES.map(([code, label]) => <option key={code} value={code}>{label}</option>)}
+              </select>
+              <input id="review-phone" type="tel" placeholder="98XXXXXXXX" inputMode="tel" autoComplete="tel-national" maxLength={20} value={form.phone} onChange={(event) => updateForm('phone', event.target.value)} required />
+            </div>
+            <button className="primary" disabled={submitState.busy}>{submitState.busy ? 'Sending...' : 'Get my free review'} <Send size={18} /></button>
+            {submitState.message && <p className="form-message" role="alert">{submitState.message}</p>}
+          </form>
+        )}
+      </div>
+    </section>
   );
 }
 
