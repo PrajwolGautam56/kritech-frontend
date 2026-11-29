@@ -707,23 +707,155 @@ p {
   gap: 14px;
 }
 
-/* Review page: the form alone, centred at a readable width. */
-.section.review-form-wrap {
-  max-width: 640px;
+/* Review page: heading left, form card right; stacked on mobile.
+   [ eyebrow / h1 / call link ]   [ Request your review card ] */
+.review-page {
+  display: grid;
+  gap: 32px;
+  width: min(1180px, calc(100% - 32px));
   margin: 0 auto;
-  padding-top: 0;
+  padding: 120px 0 88px;
 }
 
-/* Short hero on the review page: no 410px min-height gap above the form. */
-.page-hero:has(+ .review-form-wrap) {
-  min-height: 0;
-  margin-bottom: 32px;
+@media (min-width: 900px) {
+  .review-page {
+    grid-template-columns: minmax(0, 1fr) minmax(420px, 480px);
+    gap: 72px;
+    align-items: center;
+    min-height: 720px;
+    padding-top: 150px;
+  }
+}
+
+.review-copy h1 {
+  max-width: 13ch;
+  margin: 16px 0 20px;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.review-call {
+  margin: 0;
+  color: var(--muted);
+}
+
+.review-call a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--green);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.review-card {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: 0 24px 60px -24px rgba(7, 18, 13, 0.22), 0 2px 6px rgba(7, 18, 13, 0.04);
+}
+
+@media (min-width: 900px) {
+  .review-card {
+    padding: 36px;
+  }
+}
+
+.review-card form {
+  display: grid;
+  gap: 6px;
+}
+
+.review-card h2 {
+  margin: 0 0 14px;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.review-card label {
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.review-card input,
+.review-card select {
+  min-height: 50px;
+  border-radius: 12px;
+}
+
+.review-card input:focus,
+.review-card select:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(5, 138, 73, 0.18);
+}
+
+.review-card .primary {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 18px;
+  justify-content: center;
+}
+
+.review-card .form-message {
+  margin-top: 10px;
 }
 
 .review-phone {
   display: grid;
-  grid-template-columns: minmax(130px, 0.4fr) 1fr;
+  grid-template-columns: 116px 1fr;
   gap: 10px;
+}
+
+.review-done {
+  padding: 24px 0 8px;
+  text-align: center;
+}
+
+.review-done-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  color: #ffffff;
+  background: var(--green);
+  box-shadow: 0 14px 30px -10px rgba(5, 138, 73, 0.6);
+  animation: review-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.review-done p {
+  margin: 0 auto 22px;
+  max-width: 30ch;
+  text-wrap: balance;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.review-again {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--green);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@keyframes review-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-done-mark { animation: none; }
 }
 
 .careers-grid {
@@ -6307,9 +6439,17 @@ footer .footer-contact a {
   font-size: 0.9rem;
 }
 
+/* Reset the mobile menu's generic `nav` dropdown styles (absolute, dark panel),
+   which otherwise float this footer nav over the page on phones. */
 .footer-legal nav {
+  position: static;
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
 }
 
 footer .footer-legal a {
