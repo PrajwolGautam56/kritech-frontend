@@ -6104,3 +6104,352 @@ body {
     line-height: 1.7;
   }
 }
+
+/* ===== Global polish pass (2026-11) =====
+   Overrides placed last so they win over the earlier layered rules. */
+
+/* Header: Calendly CTA */
+.site-header nav .nav-cta {
+  margin-left: 8px;
+  padding: 10px 18px;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  background: #058a49;
+}
+
+.site-header nav .nav-cta:hover {
+  background: #047a41;
+}
+
+/* Services cards: one consistent style instead of the dark/white checkerboard */
+.neo-module-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.neo-module-card,
+.neo-module-card:nth-child(even) {
+  min-height: 240px;
+  color: #06120d;
+  border: 1px solid rgba(5, 138, 73, 0.16);
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgba(4, 32, 18, 0.07);
+}
+
+.neo-module-card svg,
+.neo-module-card:nth-child(even) svg {
+  color: #047a41;
+}
+
+.neo-module-card b,
+.neo-module-card:nth-child(even) b {
+  color: rgba(4, 122, 65, 0.22);
+}
+
+.neo-module-card p,
+.neo-module-card:nth-child(even) p {
+  color: #405247;
+}
+
+@media (max-width: 760px) {
+  .neo-module-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Section labels on light backgrounds: mint failed contrast */
+.neo-modules .neo-section-head span,
+.neo-blog .neo-section-head span {
+  color: #047a41;
+  box-shadow: none;
+}
+
+/* Blog cards: equal heights, CTA pinned to bottom */
+.neo-blog .post-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.neo-blog .post-card > :last-child {
+  margin-top: auto;
+}
+
+/* Where we help: quiet outline links instead of a solid green wall */
+.local-routes button {
+  color: #047a41;
+  border: 1px solid rgba(5, 138, 73, 0.35);
+  background: transparent;
+  box-shadow: none;
+}
+
+.local-routes button:hover {
+  color: #ffffff;
+  background: #058a49;
+}
+
+/* Trust + How it works: same width, label off the edge */
+.neo-page .section.dark-band {
+  width: min(1180px, calc(100% - 32px));
+  margin: 24px auto 0;
+  padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px);
+  border-radius: 28px;
+}
+
+/* Contact card: aligned rows, filled lower half */
+.contact-card h3 {
+  margin-bottom: 18px;
+}
+
+.contact-card > p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.contact-card > p svg {
+  flex: 0 0 22px;
+}
+
+.contact-fast {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.contact-fast p {
+  margin: 6px 0 16px;
+  color: var(--muted);
+}
+
+.contact-fast .primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+/* Social icons (footer + contact) */
+.social-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.social-links a,
+footer .social-links a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  color: #047a41;
+  border: 1px solid rgba(5, 138, 73, 0.25);
+  border-radius: 50%;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.social-links a:hover,
+footer .social-links a:hover {
+  color: #ffffff;
+  background: #058a49;
+}
+
+/* Footer: contact in brand column, legal row full width */
+footer {
+  grid-template-columns: minmax(240px, 1.4fr) repeat(5, minmax(0, 1fr));
+  align-items: start;
+}
+
+.footer-contact {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+  font-style: normal;
+  color: var(--muted);
+}
+
+footer .footer-contact a {
+  margin: 0;
+}
+
+.footer-legal {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer-legal nav {
+  display: flex;
+  gap: 20px;
+}
+
+footer .footer-legal a {
+  margin: 0;
+}
+
+@media (max-width: 980px) {
+  footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  footer > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* WhatsApp: round icon button */
+.floating-contact {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* Global outsourcing cards: dark bg collided with later dark-text rules (titles vanished).
+   Use the same light card language as the services grid. */
+.global-service-grid article {
+  display: flex;
+  flex-direction: column;
+  min-height: 210px;
+  color: #06120d;
+  border: 1px solid rgba(5, 138, 73, 0.16);
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgba(4, 32, 18, 0.07);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.global-service-grid article:hover {
+  border-color: rgba(5, 138, 73, 0.4);
+  transform: translateY(-4px);
+}
+
+.global-service-grid article::after {
+  display: none;
+}
+
+.global-service-grid h3 {
+  color: #06120d;
+  font-weight: 600;
+}
+
+.global-service-grid p {
+  color: #405247;
+}
+
+.global-service-grid .text-link {
+  margin-top: auto;
+  color: #047a41;
+}
+
+@media (max-width: 900px) {
+  .global-service-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* How it works: inset band on every page, label off the edge */
+.section.dark-band {
+  width: min(1180px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px);
+  border-radius: 28px;
+}
+
+.section.dark-band .timeline article {
+  border-color: rgba(157, 255, 208, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Service areas: compact multi-column link list instead of a tall stack of heavy pills */
+.coverage-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  align-content: start;
+}
+
+.coverage-links button,
+.coverage-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 0;
+  padding: 12px 2px;
+  color: #1d2b23;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid rgba(5, 138, 73, 0.14);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.coverage-links button:hover,
+.coverage-links a:hover {
+  color: #047a41;
+}
+
+@media (max-width: 640px) {
+  .coverage-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Section heads site-wide: intro paragraph sat at the top-right, detached from the heading.
+   Align it to the heading's baseline and cap its width so it reads as one unit. */
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: clamp(24px, 5vw, 72px);
+  margin-bottom: 40px;
+}
+
+.section-head > p {
+  max-width: 46ch;
+  margin: 0 0 10px;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.section-head:not(:has(> p)) {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 860px) {
+  .section-head {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+/* Card grids site-wide: consistent title spacing and the link pinned to the bottom
+   so "View service" lines up across a row. */
+.section [class*="-grid"] > article {
+  display: flex;
+  flex-direction: column;
+}
+
+.section [class*="-grid"] > article > h3 {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.section [class*="-grid"] > article > .text-link {
+  margin-top: auto;
+  padding-top: 18px;
+}

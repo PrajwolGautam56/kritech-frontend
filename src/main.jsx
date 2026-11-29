@@ -12,8 +12,10 @@ import {
   CircleDollarSign,
   Code2,
   Download,
+  Facebook,
   Gauge,
   Globe2,
+  Instagram,
   Layers3,
   LineChart,
   Mail,
@@ -41,6 +43,13 @@ import wordpressPosts from './wordpress-posts.json';
 const SITE_URL = 'https://kritechsolution.com';
 const SETU_URL = `${SITE_URL}/products/setu-crm`;
 const SETU_DEMO_URL = 'https://www.setu-crm.com/demo';
+// TODO: replace with the real Calendly event created under info@kritechsolution.com.
+const CALENDLY_URL = 'https://calendly.com/kritechsolution/30min';
+const WHATSAPP_URL = 'https://api.whatsapp.com/send?phone=9779867756460';
+const SOCIAL_LINKS = [
+  ['Facebook', 'https://www.facebook.com/p/Kritech-Solution-61578453944614/', Facebook],
+  ['Instagram', 'https://www.instagram.com/kritech_solution/', Instagram]
+];
 const SETU_SHARE_TEXT = `Hey, have you seen Setu CRM? I came across it from Kritech Solution and it looks genuinely useful for education consultancies. It keeps enquiries, follow-ups, documents and applications together instead of scattered across sheets and chats. Feels like something our team should take a look at: ${SETU_DEMO_URL}`;
 const productCatalog = [
   {
@@ -2322,7 +2331,7 @@ function setCanonical(href) {
 }
 
 function Header({ go, menuOpen, setMenuOpen }) {
-  const nav = [['Services', '/services'], ['About', '/about'], ['Pricing', '/pricing'], ['Blog', '/blog'], ['Careers', '/careers'], ['Contact', '/contact']];
+  const nav = [['Services', '/services'], ['Products', '/products'], ['About Us', '/about'], ['Pricing', '/pricing'], ['Blog', '/blog'], ['Careers', '/careers'], ['Contact', '/contact']];
   const open = (path) => {
     go(path);
   };
@@ -2336,7 +2345,7 @@ function Header({ go, menuOpen, setMenuOpen }) {
         {nav.map(([label, path]) => (
           <button key={path} onClick={() => open(path)}>{label}</button>
         ))}
-        <button onClick={() => open('/products')}>Products</button>
+        <a className="nav-cta" href={CALENDLY_URL} target="_blank" rel="noreferrer" onClick={() => trackEvent('calendly_click', { placement: 'header' })}>Book a strategy call</a>
       </nav>
       <button className="nav-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen}>
         {menuOpen ? <X /> : <Menu />}
@@ -2393,7 +2402,7 @@ function NeoHero({ go }) {
             Kritech Solution helps businesses in Nepal, USA, UK and UAE build software, rank on Google, launch better websites and outsource reliable digital production to a focused Nepal-based team.
           </p>
           <div className="neo-actions">
-            <button className="neo-primary" onClick={() => go('/contact')}>Plan my system <ArrowRight size={18} /></button>
+            <a className="neo-primary" href={CALENDLY_URL} target="_blank" rel="noreferrer" onClick={() => trackEvent('calendly_click', { placement: 'hero' })}>Book a strategy call <ArrowRight size={18} /></a>
             <button className="neo-secondary" onClick={() => go('/services')}>Explore services <ChevronRight size={18} /></button>
           </div>
         </motion.div>
@@ -2581,10 +2590,10 @@ function HomeTrustSection({ go }) {
   return (
     <section className="home-trust">
       <div>
-        <span>Based in Butwal, built for Nepal</span>
-        <h2>Quality digital marketing and IT services within reach of every Nepali business.</h2>
+        <span>Based in Butwal, working worldwide</span>
+        <h2>Senior software and digital execution, without the overhead.</h2>
         <p>
-          Whether you run a local shop in Butwal or a growing startup in Kathmandu, Kritech builds online systems that look professional, explain your value clearly and help customers find you on Google.
+          From growing businesses in Nepal to teams in the Gulf and Southeast Asia, Kritech builds systems that look professional, explain your value clearly and bring measurable results.
         </p>
       </div>
       <div className="trust-actions">
@@ -2659,6 +2668,9 @@ function NeoModules({ go }) {
   );
 }
 
+// Home shows only the top routes; the full list stays in the footer and sitemap.
+const HOME_ROUTE_LIMIT = 6;
+
 function LocalSeoMap({ go }) {
   const routes = [
     ['/global-it-outsourcing-company', 'Global outsourcing'],
@@ -2699,7 +2711,7 @@ function LocalSeoMap({ go }) {
         ))}
       </div>
       <div className="local-routes">
-        {routes.map(([path, label]) => (
+        {routes.slice(0, HOME_ROUTE_LIMIT).map(([path, label]) => (
           <button key={path} onClick={() => go(path)}>{label} <ChevronRight size={16} /></button>
         ))}
       </div>
@@ -3396,7 +3408,7 @@ function SoftwareSolutionsSection({ go }) {
           <span className="eyebrow">Software solutions</span>
           <h2>ERP, accounting, custom apps and cybersecurity for serious operations.</h2>
         </div>
-        <p>Kritech is not only a marketing agency. We also build software systems that help teams manage data, customers, accounts, inventory, reports and security.</p>
+        <p>We build the software operations run on: customer data, accounts, inventory, reporting and security, designed around how your team already works.</p>
       </div>
       <div className="industry-grid">
         {featured.map(([title, path, text]) => (
@@ -3634,11 +3646,17 @@ function ContactPage({ go }) {
           <p><Phone /> +977-9867756460</p>
           <p><Mail /> info@kritechsolution.com</p>
           <div className="contact-help">
-            <strong>Best for</strong>
-            <span>SEO services in Butwal</span>
-            <span>Website design and development</span>
-            <span>Social media and paid ads</span>
-            <span>IT support and software solutions</span>
+            <strong>What we can help with</strong>
+            <span>Custom software, ERP and dashboards</span>
+            <span>Websites and web apps</span>
+            <span>SEO, ads and growth systems</span>
+            <span>Dedicated remote teams</span>
+          </div>
+          <div className="contact-fast">
+            <strong>Prefer a call?</strong>
+            <p>We reply within one business day. Clients in Nepal, the Gulf and Southeast Asia.</p>
+            <a className="primary" href={CALENDLY_URL} target="_blank" rel="noreferrer" onClick={() => trackEvent('calendly_click', { placement: 'contact' })}>Book a 30-min call <ArrowRight size={17} /></a>
+            <SocialLinks />
           </div>
         </div>
         <form className="contact-form" onSubmit={submitInquiry}>
@@ -5399,6 +5417,12 @@ function Footer({ go }) {
       <div>
         <img src="/kritech-logo.webp" alt="Kritech Solution logo" />
         <p>Software, ERP, SEO, websites, creative production and remote IT outsourcing from Butwal, Nepal.</p>
+        <address className="footer-contact">
+          <span>Butwal-11, Kalikanagar, Nepal</span>
+          <a href="tel:+9779867756460">+977-9867756460</a>
+          <a href="mailto:info@kritechsolution.com">info@kritechsolution.com</a>
+        </address>
+        <SocialLinks />
       </div>
       <div>
         <h4>Company</h4>
@@ -5423,18 +5447,36 @@ function Footer({ go }) {
         <h4>Global</h4>
         {globalLinks.map(([label, path]) => <a key={path} href={path} onClick={(event) => followInternalLink(event, go, path)}>{label}</a>)}
       </div>
-      <div>
-        <h4>Contact</h4>
-        <p>Butwal-11, Kalikanagar</p>
-        <p>+977-9867756460</p>
-        <p>info@kritechsolution.com</p>
+      <div className="footer-legal">
+        <span>© {new Date().getFullYear()} Kritech Solution. All rights reserved.</span>
+        <nav aria-label="Legal">
+          {LEGAL_LINKS.map(([label, path]) => <a key={path} href={path} onClick={(event) => followInternalLink(event, go, path)}>{label}</a>)}
+        </nav>
       </div>
     </footer>
   );
 }
 
+// WhatsApp brand glyph; lucide-react ships no WhatsApp icon.
+const WHATSAPP_PATH = 'M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 1 1 7.99 4.42zm8.02-17.45A11.27 11.27 0 0 0 1.97 17.64L.4 23.4l5.9-1.55a11.25 11.25 0 0 0 5.74 1.47h.01A11.27 11.27 0 0 0 20.07 4.05z';
+// TODO: add /privacy-policy, /terms-of-service, /cookie-policy routes, then list them here.
+const LEGAL_LINKS = [];
+
+function WhatsAppIcon({ size = 28 }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>;
+}
+
+function SocialLinks() {
+  return (
+    <div className="social-links">
+      {SOCIAL_LINKS.map(([label, href, Icon]) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}><Icon size={18} /></a>)}
+      <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="WhatsApp"><WhatsAppIcon size={18} /></a>
+    </div>
+  );
+}
+
 function FloatingContact() {
-  return <a className="floating-contact" href="https://api.whatsapp.com/send?phone=9779867756460" target="_blank" rel="noreferrer">WhatsApp</a>;
+  return <a className="floating-contact" href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><WhatsAppIcon /></a>;
 }
 
 createRoot(document.getElementById('root')).render(<App />);
