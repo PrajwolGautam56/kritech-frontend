@@ -11,6 +11,7 @@ const corePages = [
   '/pricing',
   '/blog',
   '/contact',
+  '/review-website',
   '/privacy-policy',
   '/terms-of-service',
   '/cookie-policy',
