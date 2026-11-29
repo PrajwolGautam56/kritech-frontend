@@ -1375,6 +1375,12 @@ const defaultSeo = {
     description:
       'Contact Kritech Solution in Butwal for SEO, digital marketing, web development, and IT service consultation.'
   },
+  reviewWebsite: {
+    path: '/review-website',
+    title: 'Free Website Review | Kritech Solution',
+    description:
+      'Get a free, honest review of your website: speed on phone and desktop, contact options, Google visibility and trust signals.'
+  },
   careers: {
     path: '/careers',
     title: 'Careers at Kritech Solution | Join Our Team',
@@ -2229,6 +2235,7 @@ function App() {
         {route === '/blog' && <BlogPage posts={posts} go={go} />}
         {route.startsWith('/blog/') && <BlogDetail posts={posts} route={route} go={go} />}
         {route === '/contact' && <ContactPage go={go} />}
+        {route === '/review-website' && <ReviewWebsitePage />}
         {route === '/careers' && <CareersPage />}
         {LEGAL_PAGES[route] && <LegalPage page={LEGAL_PAGES[route]} />}
         {route === '/sitemap' && <PublicSitemapPage posts={posts} go={go} />}
@@ -3713,6 +3720,67 @@ function ContactPage({ go }) {
   );
 }
 
+// Free website review: posts to the report service, which audits the site and
+// queues a PDF for human review before it is emailed. Email only for now.
+const REVIEW_API_URL = 'https://review.kritechsolution.com/api/enquiry';
+const EMPTY_REVIEW_FORM = { business: '', website: '', email: '', phoneCountry: 'NP', phone: '' };
+
+// Nepal first (default); the service validates the number for the chosen country.
+const REVIEW_COUNTRIES = [
+  ['NP', '+977 Nepal'], ['IN', '+91 India'], ['AE', '+971 UAE'], ['QA', '+974 Qatar'], ['SA', '+966 Saudi Arabia'],
+  ['MY', '+60 Malaysia'], ['AU', '+61 Australia'], ['GB', '+44 UK'], ['US', '+1 USA']
+];
+
+function ReviewWebsitePage() {
+  const [form, setForm] = useState(EMPTY_REVIEW_FORM);
+  const [submitState, setSubmitState] = useState({ busy: false, message: '', ok: false });
+
+  const updateForm = (key, value) => setForm((current) => ({ ...current, [key]: value }));
+
+  const submitReview = async (event) => {
+    event.preventDefault();
+    setSubmitState({ busy: true, message: '', ok: false });
+
+    try {
+      const response = await fetch(REVIEW_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form)
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setSubmitState({ busy: false, message: body.error || 'Something went wrong. Please try again.', ok: false });
+        return;
+      }
+
+      trackEvent('review_request', { placement: 'review_website' });
+      setSubmitState({ busy: false, message: `Got it. We're checking ${form.website} now. A person reviews the report, then we email it to ${form.email}.`, ok: true });
+      setForm(EMPTY_REVIEW_FORM);
+    } catch {
+      setSubmitState({ busy: false, message: "Couldn't send. Check your connection and try again.", ok: false });
+    }
+  };
+
+  return (
+    <PageShell eyebrow="Free website review" title="Get a free, honest review of your website.">
+      <section className="section review-form-wrap">
+        <form className="contact-form" onSubmit={submitReview}>
+          <input placeholder="Business name" autoComplete="organization" maxLength={200} value={form.business} onChange={(event) => updateForm('business', event.target.value)} required />
+          <input placeholder="Website link, e.g. yourbusiness.com" inputMode="url" autoCapitalize="off" spellCheck="false" maxLength={200} value={form.website} onChange={(event) => updateForm('website', event.target.value)} required />
+          <input type="email" placeholder="Email (we send the report here)" autoComplete="email" maxLength={200} value={form.email} onChange={(event) => updateForm('email', event.target.value)} required />
+          <div className="review-phone">
+            <select aria-label="Country code" value={form.phoneCountry} onChange={(event) => updateForm('phoneCountry', event.target.value)}>
+              {REVIEW_COUNTRIES.map(([code, label]) => <option key={code} value={code}>{label}</option>)}
+            </select>
+            <input type="tel" placeholder="Phone number" inputMode="tel" autoComplete="tel-national" maxLength={20} value={form.phone} onChange={(event) => updateForm('phone', event.target.value)} required />
+          </div>
+          <button className="primary" disabled={submitState.busy}>{submitState.busy ? 'Sending...' : 'Get my free review'} <Send size={18} /></button>
+          {submitState.message && <p className={submitState.ok ? 'form-message success' : 'form-message'} role="status">{submitState.message}</p>}        </form>
+      </section>
+    </PageShell>
+  );
+}
+
 function CareersPage() {
   const [role, setRole] = useState(careerRoles[0][0]);
   const [form, setForm] = useState({ name: '', email: '', phone: '', portfolio: '', resume: '', message: '' });
@@ -3782,7 +3850,7 @@ function PageShell({ eyebrow, title, text, children }) {
       <section className="page-hero">
         <span className="eyebrow">{eyebrow}</span>
         <h1>{title}</h1>
-        <p>{text}</p>
+        {text && <p>{text}</p>}
       </section>
       {children}
     </>

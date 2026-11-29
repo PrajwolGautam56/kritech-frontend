@@ -707,6 +707,25 @@ p {
   gap: 14px;
 }
 
+/* Review page: the form alone, centred at a readable width. */
+.section.review-form-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-top: 0;
+}
+
+/* Short hero on the review page: no 410px min-height gap above the form. */
+.page-hero:has(+ .review-form-wrap) {
+  min-height: 0;
+  margin-bottom: 32px;
+}
+
+.review-phone {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.4fr) 1fr;
+  gap: 10px;
+}
+
 .careers-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
