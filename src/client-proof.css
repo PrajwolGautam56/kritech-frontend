@@ -1,0 +1,310 @@
+/* Client proof: logo grid with a "your logo here" call-to-action tile. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+.clients {
+  background: #f5f8f5;
+  color: #102019;
+  padding: 96px max(24px, calc((100vw - 1160px) / 2)) 104px;
+}
+
+.clients-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 52px;
+}
+
+.clients h2 {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(34px, 4.6vw, 58px);
+  font-weight: 780;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  margin: 0;
+  isolation: isolate;
+}
+
+/* Each line rises out of its own mask. */
+.clients h2 .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.clients h2 .line > span {
+  display: inline-block;
+}
+
+.clients h2 .accent {
+  position: relative;
+  color: #047a40;
+}
+
+.clients h2 .underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: 0.12em;
+  border-radius: 99px;
+  background: #9dffd0;
+  z-index: -1;
+  transform-origin: left;
+}
+
+/* "Type your brand" field; the name appears live in spot 12. */
+.client-try label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3d5246;
+}
+
+.client-try-field {
+  display: flex;
+  overflow: hidden;
+  border: 2px solid #102019;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.client-try-field:focus-within {
+  box-shadow: 0 0 0 4px #9dffd0;
+}
+
+.client-try-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 16px 18px;
+  font: 600 18px Inter, system-ui, sans-serif;
+  color: #102019;
+  background: transparent;
+  outline: none;
+}
+
+.client-try-field span {
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+  background: #102019;
+  color: #9dffd0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* 1px gaps on a tinted grid draw the hairlines between tiles. */
+.client-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: #dbe5de;
+  border: 1px solid #dbe5de;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.client-grid li {
+  height: 168px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: #fff;
+  transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.client-grid li:not(.client-next):hover {
+  background: #f7fbf8;
+}
+
+.client-grid img {
+  display: block;
+  max-width: 100%;
+  max-height: 96px;
+  object-fit: contain;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.client-grid li:hover img {
+  transform: scale(1.06);
+}
+
+.client-grid img.photo {
+  border-radius: 8px;
+}
+
+.client-grid .client-next {
+  padding: 0;
+  background: #047a40;
+}
+
+.client-grid .client-next:hover {
+  background: #036335;
+}
+
+.client-next a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  padding: 24px 26px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.client-next a:focus-visible {
+  outline: 3px solid #9dffd0;
+  outline-offset: -8px;
+  border-radius: 12px;
+}
+
+.client-next .client-mark {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  animation: client-mark-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes client-mark-pop {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+.client-caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 3px;
+  vertical-align: -0.1em;
+  background: #9dffd0;
+  animation: client-caret-blink 1s steps(1) infinite;
+}
+
+@keyframes client-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+
+
+
+
+.client-next .client-cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.client-next .client-cta svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.client-next a:hover .cta svg {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-grid img,
+  .client-next .client-cta svg {
+    transition: none;
+  }
+
+  .client-next .client-mark,
+  .client-caret {
+    animation: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .clients {
+    padding-top: 72px;
+    padding-bottom: 80px;
+  }
+
+  .clients-head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .client-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .client-grid li {
+    height: auto;
+    min-height: 140px;
+    padding: 22px;
+  }
+
+  .client-grid img {
+    max-height: 80px;
+  }
+
+}
+
+@media (max-width: 520px) {
+  .clients {
+    padding-top: 56px;
+    padding-bottom: 64px;
+  }
+
+  .client-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 16px;
+  }
+
+  .client-grid li {
+    height: auto;
+    min-height: 118px;
+    padding: 18px;
+  }
+
+  .client-grid img {
+    max-height: 64px;
+  }
+
+  .client-next strong {
+    font-size: 18px;
+  }
+
+  .client-next a {
+    padding: 18px;
+  }
+}

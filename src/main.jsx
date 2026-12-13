@@ -39,6 +39,7 @@ import {
   X
 } from 'lucide-react';
 import './styles.css';
+import './client-proof.css';
 import wordpressPosts from './wordpress-posts.json';
 
 const SITE_URL = 'https://kritechsolution.com';
@@ -2377,10 +2378,63 @@ function ProductsPage({ go }) {
   );
 }
 
+const CLIENT_LOGOS = [
+  ['global-visa-advisor.webp', 'Global Visa Advisor'],
+  ['gadgetmart.webp', 'Gadget Mart'],
+  ['siddhababa-hospital.webp', 'Siddhababa Hospital'],
+  ['aims-global.webp', 'AIMS Global'],
+  ['animal-healthcare.webp', 'Animal Health Care'],
+  ['loaded.webp', 'Loaded'],
+  ['siddhartha-city-hospital.webp', 'Siddharthanagar City Hospital'],
+  ['swan-regency.webp', 'Swan Regency'],
+  ['divya-tara.webp', 'Divya Tara Enterprises'],
+  ['booster-feed.webp', 'Booster Feed'],
+  ['landmark-education.svg', 'Landmark Education']
+];
+
+const BRAND_MAX = 28;
+const PHOTO_LOGO = 'siddhartha-city-hospital.webp';
+
+// Client logo grid; the last tile invites the visitor to book a call.
+// Visitors type their business name and see it land in spot 12.
+function ClientProof() {
+  const [brand, setBrand] = useState('');
+  const wordmark = brand.trim() || 'Your brand';
+
+  return (
+    <motion.section className="clients" aria-labelledby="clients-title" variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
+      <motion.div className="clients-head" variants={fadeUp}>
+        <h2 id="clients-title"><span className="line"><span>{CLIENT_LOGOS.length} brands chose Kritech.</span></span> <span className="line"><span className="accent">Yours is next.</span></span></h2>
+        <div className="client-try">
+          <label htmlFor="client-brand">See your brand in the lineup</label>
+          <div className="client-try-field">
+            <input id="client-brand" value={brand} onChange={(event) => setBrand(event.target.value)} placeholder="Your business name" maxLength={BRAND_MAX} autoComplete="off" />
+            <span aria-hidden="true">SPOT {CLIENT_LOGOS.length + 1}</span>
+          </div>
+        </div>
+      </motion.div>
+      <motion.ul className="client-grid" variants={stagger}>
+        {CLIENT_LOGOS.map(([file, name], index) => (
+          <motion.li key={file} style={{ '--i': index }} variants={fadeUp}>
+            <img src={`/clients/${file}`} alt={name} className={file === PHOTO_LOGO ? 'photo' : undefined} loading="lazy" decoding="async" />
+          </motion.li>
+        ))}
+        <motion.li className="client-next" style={{ '--i': CLIENT_LOGOS.length }} variants={fadeUp}>
+          <a href={CALENDLY_URL} target="_blank" rel="noreferrer" onClick={() => trackEvent('calendly_click', { placement: 'clients' })}>
+            <strong key={wordmark} className="client-mark">{wordmark}<span className="client-caret" aria-hidden="true" /></strong>
+            <span className="client-cta">Book a strategy call <ArrowRight aria-hidden="true" /></span>
+          </a>
+        </motion.li>
+      </motion.ul>
+    </motion.section>
+  );
+}
+
 function Home({ go, posts }) {
   return (
     <div className="neo-page">
       <NeoHero go={go} />
+      <ClientProof />
       <NeoSignalStrip />
       <GlobalDeliveryOS go={go} />
       <HomeServiceSnapshot go={go} />
